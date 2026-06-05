@@ -1,0 +1,63 @@
+<div class="container-fluid">
+  <div class="p-5 bg-dark text-white rounded">
+    <h1>SIMPLE SHOPPING CART DEMO</h1> 
+    <p>A client-side shopping cart demo that uses local browser storage to persist cart data — no back-end required</p> 
+  </div>
+</div>
+
+<!-- <div class="row">
+    <div class="col-md-12">
+        <h1 class="bg-dark text-white text-center">SIMPLE CART USING LOCAL STORAGE</h1>
+    </div>
+</div> -->
+<hr>
+<div class="row">
+    <div class="col-md-12">
+        <h2 class="bg-primary text-center text-white">Cart Total Items: {{count()}} | Cart Total Price: ${{total()}}
+        </h2>
+    </div>
+</div>
+<hr>
+<div class="row">
+    <div class="col-md-6">
+        <h1>Products</h1>
+
+        @for(p of products; track p) {
+        <div class="card mb-3">
+            <div class="card-body">
+                <h5 class="card-title">{{p.name}}</h5>
+                <p class="card-text">{{p.price}}</p>
+                <button class="btn btn-success" (click)="addToCart(p)">Add to Cart</button>
+            </div>
+        </div>
+        }
+
+    </div>
+
+
+    <div class="col-md-6">
+        <h1>Cart</h1>
+        @for(item of cart(); track item; let i = $index) {
+        <div class="card mb-3">
+            <div class="card-body">
+                <h5 class="card-title">{{item.name}}</h5>
+                <p class="card-text">{{item.price}}</p>
+                <!--<p class="card-title">Quantity: ${{total()}}</p>-->
+                <button class="btn btn-danger" (click)="removeFromCart(i)">Remove from Cart</button>
+            </div>
+        </div>
+        }
+        <!-- <h1>Cart {{count()}}</h1> -->
+    </div>
+</div>
+<hr>
+<div class="row">
+    <div class="col-md-12 bg-dark text-white text-center">
+    <!-- <script>document.write(new Date().getFullYear())</script>  -->
+    <p><span id="year" class="rounded"></span>Brought to you by MBDEVpro.com | Mike Belcher Development</p>
+    </div>
+</div>
+
+<!-- <script type="text/javascript">
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script> -->
